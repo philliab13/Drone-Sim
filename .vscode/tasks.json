@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cppbuild",
+      "label": "Build with MSVC",
+      "command": "cl.exe",
+      "args": [
+        "/Zi",
+        "/EHsc",
+        "/nologo",
+        "/std:c++17",
+
+        // Use the DLL runtime (matches prebuilt glfw3.lib)
+        "/MD",
+
+        // exe output
+        "/Fe${workspaceFolder}\\YIPPII.exe",
+
+        // include folder
+        "/I",
+        "${workspaceFolder}\\Libraries\\include",
+
+        // source files
+        "\"${workspaceFolder}\\Source files\\main.cpp\"",
+        "\"${workspaceFolder}\\Source files\\glad.c\"",
+
+        // linker stuff
+        "/link",
+        "/MACHINE:X64",
+        "/LIBPATH:${workspaceFolder}\\Libraries\\lib",
+        "glfw3.lib",
+        "opengl32.lib",
+        "user32.lib",
+        "gdi32.lib",
+        "shell32.lib"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$msCompile"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "compiler: cl.exe"
+    }
+  ]
+}
